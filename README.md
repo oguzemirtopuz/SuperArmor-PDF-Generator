@@ -1,86 +1,167 @@
 <div align="center">
-  <img src="https://img.shields.io/badge/Status-Active-success?style=for-the-badge" alt="Status">
-  <img src="https://img.shields.io/badge/Architecture-Serverless-blue?style=for-the-badge" alt="Architecture">
-  <img src="https://img.shields.io/badge/AI-Groq%20%7C%20Llama%203.3-orange?style=for-the-badge" alt="AI Engine">
-  <br>
-  <h1>🛡️ SuperArmor PDF Generator</h1>
-  <p><b>An Autonomous, AI-Driven Exam Preparation Ecosystem for Elite Students</b></p>
+
+[![Serverless](https://img.shields.io/badge/Architecture-Serverless-blue?style=for-the-badge)](https://developer.mozilla.org/en-US/docs/Web/API)
+[![AI Engine](https://img.shields.io/badge/AI-Groq_%7C_Llama_3.3_70B-orange?style=for-the-badge)](https://console.groq.com)
+[![Vision OCR](https://img.shields.io/badge/Vision-Groq_Vision_OCR-purple?style=for-the-badge)](https://console.groq.com)
+[![PDF Generator](https://img.shields.io/badge/Output-jsPDF_Client--Side-red?style=for-the-badge)](https://github.com/parallax/jsPDF)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
+
+<h1>🛡️ SuperArmor PDF Generator</h1>
+<h3>Paste a YouTube transcript. Upload your exam scenario. Download a battle-ready study guide.</h3>
+
+<p><em>Serverless · Groq Vision OCR · Llama 3.3 70B · Client-side PDF generation · No backend required</em></p>
+
+</div>
+
+<div align="center">
+  <img src="preview.gif" alt="Project Preview" width="100%" />
 </div>
 
 ---
 
-## 🚀 The Vision & Problem Statement
+## 🎯 What Problem Does This Solve?
 
-The modern education system demands hyper-specific preparation, yet students are left manually cross-referencing generic textbook materials against strict, predefined exam scenarios (like MEB Senaryoları). This manual process is inefficient, prone to human error, and fails to identify the critical "trap zones" where marks are typically lost.
+Students preparing for structured exams (like the Turkish MEB Senaryoları system) face a painful gap: exam questions follow predefined scenarios, but study materials are generic. Cross-referencing YouTube lecture transcripts against specific exam scenario matrices is a manual, error-prone process that takes hours.
 
-**SuperArmor PDF Generator** is a serverless, zero-latency front-end application designed to completely automate and optimize this preparation process. Built entirely on client-side technologies and utilizing advanced AI APIs, it takes unstructured data (YouTube video transcripts, raw exam scenario matrices via Groq Vision OCR) and engineers a flawless, highly structured, and pedagogically sound "Super Armor" PDF study guide. 
+**SuperArmor PDF Generator** collapses that process to under 5 minutes:
 
-No servers, no databases, no latency. Just pure architectural efficiency converting raw knowledge into an elite, localized study asset.
+1. Upload the exam scenario image — Groq Vision OCR parses it into a structured topic matrix
+2. Paste your YouTube transcript (from NotebookLM or any source)
+3. Hit generate — the AI engineers a complete PDF study guide optimized for that exact exam scenario
 
----
-
-## ⚡ Quick Start / Installation
-
-Because this ecosystem is strictly serverless and operates entirely within the client's browser, there are no heavy backend dependencies, package managers, or database configurations required.
-
-1.  **Clone the Repository:**
-    ```bash
-    git clone https://github.com/oguzemirtopuz/SuperArmor-PDF-Generator.git
-    cd SuperArmor-PDF-Generator
-    ```
-2.  **Launch the System:**
-    Simply double-click the `index.html` file to open it in any modern web browser (Chrome, Edge, Brave, Firefox).
-3.  **Configure Cognitive Engine & API Key:**
-    On Step 1 of the application, input a Groq API Key. 
-    *   **Get a Groq API Key:** [Groq Console](https://console.groq.com/keys)
-    
-    *(Note: Keys are securely stored in your browser's local storage `localStorage` and never transmitted anywhere except directly to Groq).*
+The output isn't a generic summary. It's a precision-engineered document that identifies every trap zone, pre-programs reflexive answers, and gives you a zero-hour review table for the final 30 minutes before the exam.
 
 ---
 
-## 🛠️ Technological Architecture
+## 👥 Who This Is For
 
-*   **Core Logic:** Vanilla HTML, CSS3, and ES6 JavaScript.
-*   **Cognitive Engines:** Groq API (Primary: `llama-3.3-70b-versatile` with multiple fallback models like `llama3-70b-8192` to handle limits).
-*   **Computer Vision (OCR):** Groq Vision API (`meta-llama/llama-4-scout-17b-16e-instruct` or similar Llama Vision models) for high-accuracy exam scenario parsing.
-*   **Document Generation:** jsPDF & jsPDF-AutoTable for dynamic, styled client-side PDF generation.
-*   **Security Paradigm:** Ephemeral API key storage via `localStorage`—keys never leave the user's browser.
+- **Students** preparing for structured Turkish national exams (MEB scenario format)
+- **Educators** who want to generate scenario-aligned study materials from lecture content
+- **Developers** interested in serverless AI application architecture (zero backend, client-side PDF)
+- **Anyone** who needs to convert raw transcript content into a structured, exam-ready document
+
+---
+
+## ⚡ Key Benefits
+
+- **Zero backend:** The entire application runs in your browser — no server, no database, no installation
+- **Groq-speed AI:** Llama 3.3 70B via Groq delivers the analysis in seconds, not minutes
+- **Precision OCR:** Groq Vision parses exam scenario images directly — no manual data entry required
+- **Trap-zone identification:** The AI doesn't just summarize — it finds the 85+ high-risk areas where exam marks are typically lost
+- **Pedagogically structured output:** The PDF follows a proven 6-section structure, not a generic dump of information
+- **Privacy by design:** Your Groq API key is stored only in your browser's `localStorage` — it never touches any intermediate server
 
 ---
 
 ## 🧠 The "Super Armor" Protocol
 
-The generated PDFs adhere to a strictly optimized pedagogical structure:
-1.  **Strategic Overview:** Exam scope and question distribution matrix.
-2.  **Concept Mapping:** Tabular breakdown of critical formulas and core terminology.
-3.  **Scenario-Aligned Q&A:** Anticipated questions matching the exam scenario, complete with step-by-step reasoning.
-4.  **85+ Trap Zones (Red Flags):** Identification of high-risk areas where students typically lose points.
-5.  **Reflex Strategies (Green Zones):** Anticipating teacher behavior and pre-programming reflex responses.
-6.  **Zero-Hour Review:** A condensed, high-density table for the final 30 minutes before the exam.
+The generated PDF follows a strict, pedagogically optimized 6-section structure:
+
+| Section | Content |
+|---|---|
+| 1. **Strategic Overview** | Exam scope, question distribution matrix, topic weights |
+| 2. **Concept Mapping** | Critical formulas and core terminology in tabular format |
+| 3. **Scenario-Aligned Q&A** | Anticipated questions matching the exam scenario with step-by-step reasoning |
+| 4. **Trap Zones (Red Flags)** | 85+ high-risk areas where students typically lose marks |
+| 5. **Reflex Strategies (Green Zones)** | Pre-programmed correct responses for predictable teacher patterns |
+| 6. **Zero-Hour Review** | High-density condensed table for the final 30 minutes before the exam |
 
 ---
 
-## ⚙️ Operational Workflow
+## 🛠️ Technical Architecture
 
-1.  **Configure Cognitive Engine:** Input your Groq API key securely.
-2.  **Ingest Raw Data:** 
-    *   Upload the MEB exam scenario image (processed instantly via Groq Vision API).
-    *   Paste NotebookLM video transcription summaries.
-3.  **Data Validation:** Verify and edit the parsed OCR table (Topic, Code, Question Count).
-4.  **Generate & Deploy:** Trigger the AI pipeline. The system constructs the prompt, parses the structured JSON response from Groq, and dynamically renders the stylized PDF for immediate download.
+```
+SuperArmor PDF Generator (Fully Serverless)
+│
+├── Client-Side Core (Vanilla HTML + CSS3 + ES6 JS)
+│   ├── No framework dependencies
+│   ├── All logic runs in the browser
+│   └── No build step required
+│
+├── AI Layer (Groq API — client-side calls)
+│   ├── Primary: llama-3.3-70b-versatile
+│   └── Fallbacks: llama3-70b-8192, mixtral-8x7b-32768
+│
+├── Vision OCR (Groq Vision API)
+│   ├── Model: meta-llama/llama-4-scout-17b-16e-instruct
+│   ├── Input: Exam scenario image upload
+│   └── Output: Structured topic/code/question-count matrix
+│
+├── Document Engine (Client-Side)
+│   ├── jsPDF — dynamic PDF rendering
+│   ├── jsPDF-AutoTable — structured table generation
+│   └── Custom styling: Navy headers, Red trap zones, Green reflex zones
+│
+└── Security
+    ├── API key stored in localStorage only
+    ├── Keys sent only to groq.com — no intermediate server
+    └── No user data collected or transmitted
+```
+
+**Aesthetic Design of the Output PDF:**
+- Headers: `#1a1a2e` (Deep Navy) — promotes focused reading
+- Trap Zones: `#e94560` (Vibrant Red) borders with `#fff3f3` background
+- Reflex Zones: `#1a6b3c` (Forest Green) borders with `#f0fff6` background
+- Q&A Blocks: `#f0f8ff` (Ice Blue) — separates active problem-solving from passive review
 
 ---
 
-## 📐 Aesthetic Specifications (PDF)
+## 🚀 Quick Start
 
-The output is engineered to be visually striking and highly readable:
-*   **Headers & Themes:** `#1a1a2e` (Deep Navy) for absolute focus.
-*   **Warning Zones:** `#e94560` (Vibrant Red) borders with `#fff3f3` backgrounds for 85+ Traps.
-*   **Reflex Zones:** `#1a6b3c` (Forest Green) borders with `#f0fff6` backgrounds for strategic insights.
-*   **Question Blocks:** `#f0f8ff` (Ice Blue) to separate active problem-solving from passive reading.
+No server. No npm. No setup.
+
+```bash
+git clone https://github.com/oguzemirtopuz/SuperArmor-PDF-Generator.git
+cd SuperArmor-PDF-Generator
+```
+
+Simply open `index.html` in Chrome, Edge, Brave, or Firefox.
+
+### Configure Your API Key
+
+On Step 1 of the application, enter your free Groq API key.
+
+Get one at: [console.groq.com/keys](https://console.groq.com/keys)
+
+*(Your key is stored only in your browser's localStorage — never sent anywhere except directly to Groq)*
+
+### Generate Your PDF
+
+1. **Configure:** Input your Groq API key
+2. **Upload:** Add the exam scenario image (processed via Groq Vision OCR)
+3. **Paste:** Add your YouTube transcript or NotebookLM summary
+4. **Validate:** Review and edit the parsed topic/question matrix
+5. **Generate:** Trigger the AI pipeline — PDF downloads automatically
+
+---
+
+## 🗺️ Roadmap
+
+- [ ] English-language exam format support
+- [ ] Multiple scenario image upload (multi-topic exam)
+- [ ] Custom section weighting (adjust trap zone count)
+- [ ] Export to DOCX format
+- [ ] Saved study guide history (IndexedDB)
+
+---
+
+## 🤝 Contributing
+
+Contributions welcome. Priority areas:
+- English and other language exam format templates
+- Alternative PDF styling themes
+- Additional AI model support
+
+---
+
+## 📄 License
+
+MIT License — see [LICENSE](LICENSE) for details.
 
 ---
 
 <div align="center">
-  <i>"Discipline in study, absolute automation in preparation."</i>
+  <sub>Built by <a href="https://github.com/oguzemirtopuz">Oğuz Emir Topuz</a></sub>
+  <br/>
+  <sub>⭐ If this helped you nail your exam, star the repo.</sub>
 </div>
